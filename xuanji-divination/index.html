@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>玄机天机阁</title>
+  <meta name="description" content="玄机算卦、铜钱起卦、灵签问天、六十四卦文化体验网页" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="fog"></div>
+  <div class="bagua-bg">
+    <div class="bagua-wheel"></div>
+  </div>
+
+  <main class="app">
+    <header class="header">
+      <h1 class="title">玄机天机阁</h1>
+      <p class="subtitle">阴阳流转 · 铜钱起卦 · 灵签问天 · 六十四卦</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>起卦信息</h2>
+
+        <div class="form-group">
+          <label for="name">姓名</label>
+          <input id="name" type="text" placeholder="请输入姓名" />
+        </div>
+
+        <div class="form-group">
+          <label for="type">问题类型</label>
+          <select id="type">
+            <option value="综合">综合</option>
+            <option value="事业">事业</option>
+            <option value="财运">财运</option>
+            <option value="感情">感情</option>
+            <option value="学业">学业</option>
+            <option value="健康">健康</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="question">心中所问</label>
+          <textarea id="question" placeholder="例如：最近换工作是否顺利？"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="birth">出生信息 / 生辰八字</label>
+          <input id="birth" type="text" placeholder="例如：1998-08-18 09:30 或 戊寅年 甲申月..." />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnAuto">当前时辰起卦</button>
+          <button class="btn btn-ghost" id="btnCoin">铜钱起卦</button>
+          <button class="btn btn-ghost" id="btnStick">抽签问天</button>
+          <button class="btn btn-primary" id="btnSecret">窥探天机</button>
+        </div>
+
+        <div class="coin-area">
+          <div class="section-title">铜钱起卦</div>
+          <div class="coin-wrap" id="coinWrap">
+            <div class="coin"></div>
+            <div class="coin"></div>
+            <div class="coin"></div>
+          </div>
+          <div id="coinText" class="footer-tip">三钱落定，阴阳自判</div>
+        </div>
+
+        <div class="stick-area">
+          <div class="section-title">灵签签筒</div>
+          <div class="stick-tube" id="tube">
+            <div class="stick"></div>
+            <div class="stick"></div>
+            <div class="stick"></div>
+            <div class="stick"></div>
+            <div class="stick"></div>
+            <div class="stick"></div>
+          </div>
+          <div id="stickText" class="footer-tip">静心默念，再摇签筒</div>
+        </div>
+
+        <p class="footer-tip">
+          本页面仅作传统文化展示与娱乐体验，不构成现实决策依据
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>卦象显现</h2>
+
+        <div class="result-top">
+          <div class="gua-name" id="guaName">未起卦</div>
+          <div class="gua-symbol" id="guaSymbol">☯</div>
+          <div class="meta" id="meta">等待天机显化……</div>
+        </div>
+
+        <div class="lines" id="lines"></div>
+
+        <div class="result-box" id="resultBox">
+          请输入信息后进行起卦，可根据当前时间、铜钱法或抽签生成卦象。
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <button class="music-btn" id="musicBtn" title="播放/暂停音乐">♫</button>
+
+  <div class="secret" id="secretLayer">
+    <div class="secret-inner">
+      <div class="big">天机不可泄露</div>
+      <div class="small">顺天知命 · 修心为上</div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="./assets/audio/guqin.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="./js/gua64-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
